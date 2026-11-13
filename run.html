@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    #theArea {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      border: 5px solid #000000;
+    }
+    #ML{
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 10%;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="theArea" width="500" height="400"></canvas>
+  <img hidden id="mario" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvOmgmS0zJrid5CG3CdyUK0yvgP2jI6jRp99fslBrL3A&s=10">
+  <img hidden id="walking1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT39eKnNJjgfZpfX3YC8XE-FbhQ9Rlci3UShHkLUMq0QA&s=10">
+  <img hidden id="walking2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZl4gOEjINrsdoe_k0mlfCmTVYtnW1t4dnoHTnMhREAA&s=10">
+  <img hidden id="jumpingMario" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT40UXyH56_YQPpNwjBrNNFt2ljr5gOydvGZfT3BIzqig&s=10">
+  <img hidden id="deadMario" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzfj776h-Y-H0eeDLxFnwNPS_3engqSVWDgd4BtLe5GylMWrJcoT2xpYYb:https://art.pixilart.com/0359cdb8f87c6d5.png&s=10">
+  <img hidden id="greenMario" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9lTo8n_PFGUBjvL9yf-lCgdHixUeFFeBdFE-yDPPUHA&s=10">
+  <img hidden id="jumpingLuigi" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB_yenxuq8CpHnPGs2gms8187v39q4L_LKDXXIm1yx_HH5sAxKT5d0rNQ&s=10">
+  <img hidden id="deadLuigi" src="https://dinopixel.com/preload/0321/Luigi-Death-SMB1-Styled-.png">
+  <img hidden id="background" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXwwx3CTMJU6m-kWbW-WSzaxUhnp12BzC5fk3kdJOd5DEOHFnSP6VnF9M:https://www.shutterstock.com/image-vector/pixel-brickwork-eightbit-game-background-260nw-2088361564.jpg&s=10">
+  <img id="ML" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsv1GUlzBVT4RI0K7BoKjmmCxT_0Fsxhvt2ZR2Cxq0JA&s">
+  <img hidden id="greenPipe" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReTERhez98pdjjr60G_2VcbRXQLxw9DoWEOnNkDeyTxEpG185UIFOIPH4J:https://i.pinimg.com/474x/55/17/95/5517950a555dc8294869785c12c9e124.jpg&s=10">
+  <img hidden id="cloud" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcIyEQHGYpSeKd83tAhAox4cIfAAUWytWDezQMd8L5FaQ9Gal4B23X7i8:https://i.pinimg.com/736x/65/2f/c4/652fc46b2fe4e93341c5759b09f705fb.jpg&s=10">
+  <img hidden id="hill" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIMr-i6hPYe-WAWDBwKTKtCl2qZtWnft_h5enJhr7UWRulBiYN3o9l_d_Z:https://www.kindpng.com/picc/m/772-7720355_super-mario-bros-super-mario-bros-hill-hd.png&s=10">
+  <img hidden id="spiny" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR9pHmODDOj_LRdIMMb38DxuxLaxePMTC_7Fp13-lsqg&s=10">
+  <img hidden id="gameoverScreen" src="https://static.wikia.nocookie.net/mario/images/2/2c/SMBGameOver.png/revision/latest?cb=20140202152339">
+</body>
+</html>
+<script>
+  let canvas = document.getElementById("theArea")
+  let ctx = canvas.getContext("2d")
+  //[score, best score]//
+  let score = [0,0]
+  let charater = document.getElementById("mario")
+  let player = 1
+  let background = document.getElementById("background")
+  let object1 = document.getElementById("greenPipe")
+  let object2 = document.getElementById("cloud")
+  let object3 = document.getElementById("hill")
+  let obstacle = document.getElementById("spiny")
+  let gameover = document.getElementById("gameoverScreen")
+  let marioAlive = true
+  //[object1, obstacle, object2, object3, background]//
+  let x = [400, 1000, 150, 200, 0]
+  let jumpY = 225
+  let YDirection = 0
+  let jumpSpeed = 15
+  let gravity = 0.3
+  let timer = 0
+  let timerCounter = 1
+  let resize = [45,60]
+  let correctP = 20
+  let animation = 1
+  setInterval(updateScene, 10)
+  function updateScene() {
+    ctx.clearRect(0, 0, 5000, 5000)
+    if(marioAlive === true){
+      x[0] = x[0] - 3
+      x[1] = x[1] - 4
+      x[2] = x[2] - 1
+      x[3] = x[3] - 1.5
+      x[4] = x[4] - 3
+    } else {
+      x[1] = x[1] - 1
+    }
+    jumpY = jumpY + YDirection
+    YDirection = YDirection + gravity
+    if (x[4] === -99){
+      x[4] = canvas.width - 500
+    }
+    ctx.drawImage(background, x[4], 0, 650, 440)
+    if (x[0] < -100 - object1.width) {
+      x[0] = canvas.width
+    }
+    if (x[1] < 300 - obstacle.width) {
+      x[1] = canvas.width
+    }
+    if (x[2] < 120 - object2.width) {
+      x[2] = canvas.width
+    }
+    if (x[3] < 200 - object3.width){
+      x[3] = canvas.width
+    }
+    //v hitbox v//
+    for(let e = 52; e > -29; e = e - 4){
+      if (x[1] === e){
+        for(let i = 245; i < 291; i = i + 1){
+          if (jumpY === i){
+            marioAlive = false
+            
+            if(player===1){
+              resize[0] = 60
+              correctP = 10
+              charater = document.getElementById("deadMario")
+            } else if(player===2){
+              resize[0] = 300
+              resize[1] = 275
+              jumpY = 200
+              correctP = -70
+              charater = document.getElementById("deadLuigi")
+            }
+            
+            if(score[0] >= score[1]){
+              score[1] = score[0]
+            }
+          }
+        }
+      }
+    }
+    //^ hitbox ^//
+    if(marioAlive === true){
+      //v walking animation v//
+      animation = animation + 1
+      if(animation === 40){
+        animation = 1
+      }
+      if(jumpY >= 245) {
+        if(player === 1){
+          if(animation === 1){
+            charater = document.getElementById("mario")
+            resize[0] = 45
+            correctP = 20
+          } else if(animation === 20){
+            charater = document.getElementById("walking1")
+            resize[0] = 60
+            correctP = 10
+          }
+        } else if(player === 2){
+            charater = document.getElementById("greenMario")
+            resize[0] = 45
+            correctP = 20
+        }
+        //^ walking animtion^//
+        jumpY = 245
+        YDirection = 0
+      }
+      //v scoring system v//
+      if (x[1] === 0 - 28){
+        score[0] = score[0] + 1
+      }
+      //^ scoring system ^//
+    }
+    
+    ctx.drawImage(object2, x[2], 30, 200, 75)
+    ctx.drawImage(object3, x[3], 165, 300, 150)
+    ctx.drawImage(object1, x[0], 205, 100, 100)
+    ctx.drawImage(obstacle, x[1], 255, 50, 50)
+    ctx.drawImage(charater, correctP, jumpY, resize[0], resize[1])
+    ctx.font = "25px fantasy"
+    ctx.fillStyle = "white"
+    ctx.fillText("score: "+score[0],10,25)
+    if(marioAlive === false){
+      timer = timer + timerCounter
+        if (timer === 250){
+        timerCounter = 0 
+        ctx.drawImage(gameover, 0, 0, canvas.width, canvas.height)
+        ctx.font = "25px fantasy"
+        ctx.fillStyle = "white"
+        ctx.fillText("FINAL SCORE: "+score[0],170,275)
+        ctx.fillText("BEST SCORE: "+score[1],170,300)
+      }
+    }
+  }
+  document.getElementById("ML").addEventListener("click", changeC)
+  function changeC(){
+    if(player===1){
+      player = 2
+      document.getElementById("ML").src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Luigi_emblem.svg/3840px-Luigi_emblem.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+    } else if(player===2){
+      player = 1
+      document.getElementById("ML").src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsv1GUlzBVT4RI0K7BoKjmmCxT_0Fsxhvt2ZR2Cxq0JA&s"
+    }
+  }
+  document.addEventListener("keydown", keyHandler)
+  document.addEventListener("click", keyHandler)
+  function keyHandler() {
+    if(marioAlive === true){
+      if(jumpY === 245){
+        if(player === 1){
+          charater = document.getElementById("jumpingMario")
+        } else if(player === 2){
+          charater = document.getElementById("jumpingLuigi")
+        }
+        YDirection = -10
+        resize[0] = 60
+        correctP = 10
+      }
+    } else if (marioAlive === false){
+      if (timer === 250){
+        marioAlive = true
+        timer = 0
+        timerCounter = 1
+        score[0] = 0
+        x[1] = 1000
+        resize[1] = 60
+      }
+    }
+  }
+  function jumping() {
+    jumpY = jumpY + gravity
+    timer = timer + timerCounter
+    if (jumpY <= 100) {
+      gravity = jumpSpeed
+    }
+    if (jumpY > 225) {
+      gravity = -jumpSpeed
+      jumpY = 225
+    }
+    if (timer >= 19) {
+      gravity = 0
+      timerCounter = 0
+      jumpSpeed = 0
+    }
+  }
+</script>

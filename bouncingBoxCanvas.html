@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    #bouncingBoxArea {
+      position: absolute;
+      left: 0px;
+      top: 43px;
+    }
+    #button{
+      position: absolute;
+      top: -40px;
+      text-align: center;
+      font-size: 40px;
+      background-color: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <p id="button">change pattern</p>
+  <canvas id="bouncingBoxArea" width="1338" height="623" style="border:5px solid #000000;"></canvas>
+</body>
+
+</html>
+<script>
+  let x = []
+  let y = []
+  let speedX = []
+  let speedY = []
+  let randomThing = 0
+  let randomThing2 = 0
+  let boxSize = 5
+  //patterns 1 = columns & rows, 2 = checkers, 3 = explosion, 4 = random//
+  let patterns = 3
+  document.getElementById("button").innerText="_change pattern: explosion_ WIP"
+  let c = document.getElementById("bouncingBoxArea");
+  let ctx = c.getContext("2d");
+  setInterval(update, 15)
+  function update() {
+    ctx.clearRect(0, 0, 5000, 5000)
+    for (let i = 0; i < x.length; i = i + 1) {
+      ctx.fillRect(x[i], y[i], boxSize, boxSize)
+      x[i] = x[i] + speedX[i]
+      y[i] = y[i] + speedY[i]
+      if (x[i] < 0) {
+        speedX[i] = -speedX[i]
+      }
+      if (x[i] > 1355 - boxSize) {
+        speedX[i] = -speedX[i]
+      }
+      if (y[i] < 0) {
+        speedY[i] = -speedY[i]
+      }
+      if (y[i] > 620 - boxSize) {
+        speedY[i] = -speedY[i]
+      }
+
+    }
+  }
+  for (let i = 0; i < 20000; i++) {
+    if (patterns === 1) {
+      let mathThingy = boxSize + 10
+      randomThing = randomThing + mathThingy
+      if (x[i] > 1355 - boxSize) {
+        randomThing = 0
+        randomThing2 = randomThing2 + mathThingy
+      }
+      x.push(randomThing)
+      y.push(randomThing2)
+      speedX.push(5)
+      speedY.push(5)
+    } else if (patterns === 2) {
+      randomThing = randomThing + boxSize + boxSize
+      if (x[i] > 1320 - boxSize) {
+        randomThing = boxSize
+        randomThing2 = randomThing2 + boxSize
+        x.push(randomThing)
+        y.push(randomThing2)
+        speedX.push(5)
+        speedY.push(5)
+      }
+    } else if (patterns === 3) {
+      //teacher made this
+      randomThing = Math.sin(i / 100) * 5
+      randomThing2 = Math.cos(i / 100) * 5
+      x.push(bouncingBoxArea.width / 2)
+      y.push(bouncingBoxArea.height / 2)
+      speedX.push(randomThing)
+      speedY.push(randomThing2)
+    } else if (patterns === 4) {
+      x.push(Math.random()*1000)
+      y.push(Math.random()*600)
+      speedX.push(Math.random()*1000)
+      speedY.push(Math.random()*1000)
+    }
+  }
+  document.getElementById("button").addEventListener("click",changePattern)
+  function changePattern(){
+    if(patterns === 1){
+      x.splice(0,50000)
+      y.splice(0,50000)
+      speedX.splice(0,50000)
+      speedY.splice(0,50000)
+      patterns = patterns + 1
+      update()
+      document.getElementById("button").innerText="_change pattern: checkers_"
+    } else if (patterns === 2){
+      x.splice(0,50000)
+      y.splice(0,50000)
+      speedX.splice(0,50000)
+      speedY.splice(0,50000)
+      patterns = patterns + 1
+      document.getElementById("button").innerText="_change pattern: explosion_"
+    } else if (patterns === 3){
+      x.splice(0,50000)
+      y.splice(0,50000)
+      speedX.splice(0,50000)
+      speedY.splice(0,50000)
+      patterns = patterns + 1
+      document.getElementById("button").innerText="_change pattern: random_"
+    } else if (patterns === 4){
+      x.splice(0,50000)
+      y.splice(0,50000)
+      speedX.splice(0,50000)
+      speedY.splice(0,50000)
+      patterns = 1
+      document.getElementById("button").innerText="_change pattern: columns & rows_"
+    }
+  }
+</script>

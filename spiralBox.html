@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    #bouncingBoxArea {
+      position: absolute;
+      left: 0px;
+      top: 0px;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bouncingBoxArea" width="1356" height="623" style="border:5px solid #000000;"></canvas>
+</body>
+
+</html>
+<script>
+  let x = []
+  let y = []
+  let speedX = []
+  let speedY = []
+  let randomThing = 0
+  let randomThing2 = 0
+  let total = 20000
+  let spinSpeed = .5
+  let boxSize = 5
+  let c = document.getElementById("bouncingBoxArea");
+  let ctx = c.getContext("2d");
+  setInterval(update, 15)
+  let count = 0
+  function update() {
+    ctx.clearRect(0, 0, 5000, 5000)
+    if (x.length < total) {
+      randomThing = Math.sin(count++ / 50) * spinSpeed
+      randomThing2 = Math.cos(count++ / 50) * spinSpeed
+
+      x.push(800)
+      y.push(250)
+      speedX.push(randomThing)
+      speedY.push(randomThing2)
+    }
+    for (let i = 0; i < x.length; i = i + 1) {
+      ctx.fillRect(x[i], y[i], boxSize, boxSize)
+      x[i] = x[i] + speedX[i]
+      y[i] = y[i] + speedY[i]
+      if (x[i] < 0) {
+        speedX[i] = -speedX[i]
+      }
+      if (x[i] > 1355 - boxSize) {
+        speedX[i] = -speedX[i]
+      }
+      if (y[i] < 0) {
+        speedY[i] = -speedY[i]
+      }
+      if (y[i] > 620 - boxSize) {
+        speedY[i] = -speedY[i]
+      }
+
+    }
+  }
+</script>
